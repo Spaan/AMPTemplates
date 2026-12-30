@@ -14,5 +14,21 @@
         "UpdateSourceData": "powershell.exe",
         "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; $r = '{{$FullRootDir}}'; Set-Location -LiteralPath ($r + 'data'); if (-not (Test-Path -LiteralPath ($r + 'library\\steamapps\\common\\Kenshi\\data\\gamedata.base'))) { Write-Output 'The Kenshi game files are missing. Run Update first, with a Steam account that owns Kenshi'; exit 1 }; if (-not (Test-Path 'mods.cfg')) { New-Item 'mods.cfg' -ItemType File | Out-Null }; if ((Test-Path 'save') -and (Get-ChildItem 'save' -Recurse -Filter 'quick.save' | Select-Object -First 1)) { exit 0 }; Write-Output 'No save found. Generating a new world ({{NewGameStart}})'; $env:KENSHI_PATH = $r + 'library\\steamapps\\common\\Kenshi'; $env:MEITOU_DATA_DIR = $r + 'data'; $env:MEITOU_MODS_CFG = $r + 'data\\mods.cfg'; $q = [char]34; Start-Process -FilePath ($r + 'server\\MeitouClient.exe') -NoNewWindow -Wait -ArgumentList ('--no-gpu --new-game ' + $q + '{{NewGameStart}}' + $q + ' --world-setting ht={{World_ht}} --world-setting cod={{World_cod}} --world-setting gdm={{World_gdm}} --world-setting ps={{World_ps}} --world-setting rs={{World_rs}} --world-setting bs={{World_bs}} --world-setting nnm={{World_nnm}} --world-setting bl={{World_bl}} --exec ' + $q + 'quicksave world' + $q + ' --quit-after 12'); if (-not (Test-Path 'save/world/quick.save')) { Write-Output 'World generation failed. See the output above'; exit 1 }; Write-Output 'World generated'\"",
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Speed Button Setup",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}data\\\" || exit 1; F=meitou.user.json; [[ -s \\\"$F\\\" ]] || echo \\\"{}\\\" > \\\"$F\\\"; jq --arg a \\\"{{FastSpeed}}\\\" --arg b \\\"{{FastestSpeed}}\\\" '.fastSpeed = ($a | tonumber) | .fastestSpeed = ($b | tonumber)' \\\"$F\\\" > \\\"$F.tmp\\\" && mv \\\"$F.tmp\\\" \\\"$F\\\" || { rm -f \\\"$F.tmp\\\"; echo \\\"Could not set the button speeds in data/$F. Check that both speeds are numbers and the file is valid JSON\\\"; exit 1; }; echo \\\"Speed buttons: 1x, {{FastSpeed}}x, {{FastestSpeed}}x\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Speed Button Setup",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; $f = '{{$FullRootDir}}data\\meitou.user.json'; $j = $null; if (Test-Path -LiteralPath $f) { $j = [IO.File]::ReadAllText($f) | ConvertFrom-Json }; if (-not $j) { $j = New-Object PSObject }; $c = [Globalization.CultureInfo]::InvariantCulture; $j | Add-Member -NotePropertyName 'fastSpeed' -NotePropertyValue ([double]::Parse('{{FastSpeed}}', $c)) -Force; $j | Add-Member -NotePropertyName 'fastestSpeed' -NotePropertyValue ([double]::Parse('{{FastestSpeed}}', $c)) -Force; [IO.File]::WriteAllText($f, ($j | ConvertTo-Json -Depth 50)); Write-Output 'Speed buttons: 1x, {{FastSpeed}}x, {{FastestSpeed}}x'\"",
+        "SkipOnFailure": false
     }
 ]
