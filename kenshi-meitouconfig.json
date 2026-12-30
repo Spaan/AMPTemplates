@@ -1,7 +1,7 @@
 [
     {
         "DisplayName": "Server Name",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Name shown in the server browser, up to 48 characters. Don't use double quotes",
         "Keywords": "server,name",
@@ -16,7 +16,7 @@
     },
     {
         "DisplayName": "Message of the Day",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Message shown to players when they join. Don't use double quotes",
         "Keywords": "motd,message,welcome",
@@ -31,7 +31,7 @@
     },
     {
         "DisplayName": "Player Limit",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Maximum number of players. 0 for no limit",
         "Keywords": "max,players,limit,slots",
@@ -49,7 +49,7 @@
     },
     {
         "DisplayName": "Server Password",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Password players need to join. Leave empty for no password",
         "Keywords": "password,join",
@@ -63,7 +63,7 @@
     },
     {
         "DisplayName": "Admin Password",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Lets a player who enters it in the F10 menu use admin tools, and signs in to the web dashboard as user 'admin'. Leave empty to disable both",
         "Keywords": "admin,password,cheats,f10,dashboard",
@@ -77,7 +77,7 @@
     },
     {
         "DisplayName": "List Publicly",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Adds the server to the public server browser. This makes the server's IP address public, and the game port must be reachable from the internet",
         "Keywords": "public,browser,list",
@@ -94,7 +94,7 @@
     },
     {
         "DisplayName": "Web Dashboard Access",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Who can reach the web dashboard port. It uses unencrypted HTTP, so prefer local access with an SSH tunnel or a reverse proxy. Container instances need 'All addresses' for it to be reachable from outside the container. Requires an Admin Password",
         "Keywords": "web,dashboard,admin,bind",
@@ -111,7 +111,7 @@
     },
     {
         "DisplayName": "Pause When Empty",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Stops the game clock while nobody is connected",
         "Keywords": "pause,empty,idle",
@@ -128,7 +128,7 @@
     },
     {
         "DisplayName": "Multiplayer Mode",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Co-op: everyone shares one faction. Clans: each player gets their own faction. A world that has become Clans can't go back to Co-op",
         "Keywords": "mode,coop,clans,pvp",
@@ -145,7 +145,7 @@
     },
     {
         "DisplayName": "Co-op: Faction Size",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Total character limit of the shared faction",
         "Keywords": "coop,faction,characters,limit",
@@ -163,7 +163,7 @@
     },
     {
         "DisplayName": "Clans: Characters per Player",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Characters each player adds to their faction's limit",
         "Keywords": "clans,characters,limit",
@@ -181,7 +181,7 @@
     },
     {
         "DisplayName": "Squad Size",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Maximum characters in one squad",
         "Keywords": "squad,size,limit",
@@ -199,7 +199,7 @@
     },
     {
         "DisplayName": "Squad Limit",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Maximum squads a player faction may create",
         "Keywords": "squad,limit",
@@ -217,7 +217,7 @@
     },
     {
         "DisplayName": "Clans: Houses per Town",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Most houses one faction may own or rent in a town. 0 for no limit",
         "Keywords": "houses,town,limit",
@@ -235,7 +235,7 @@
     },
     {
         "DisplayName": "Clans: PvP Zone",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Comma-separated regions where factions can fight without a war. Enter 'off' for no zone. Default: Bast",
         "Keywords": "pvp,zone,war",
@@ -251,7 +251,7 @@
     },
     {
         "DisplayName": "Mutual War Only",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "New worlds start with wars needing both factions to declare them. Factions not at war can't attack or rob each other",
         "Keywords": "war,pvp,mutual",
@@ -268,7 +268,7 @@
     },
     {
         "DisplayName": "Freeze Offline Factions",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Suspends the characters and bases of factions with nobody online",
         "Keywords": "freeze,offline",
@@ -285,7 +285,7 @@
     },
     {
         "DisplayName": "Protect Offline Factions from Raids",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Blocks NPC raids against factions with nobody online",
         "Keywords": "raids,offline",
@@ -302,7 +302,7 @@
     },
     {
         "DisplayName": "Raid Budget",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Most hostile raids running at once across all players",
         "Keywords": "raids,limit",
@@ -320,7 +320,7 @@
     },
     {
         "DisplayName": "Starting Stats",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Level of every stat of new players' characters: a number (15) or a range (10-20). Leave empty for the game start's own stats",
         "Keywords": "stats,level,start",
@@ -336,7 +336,7 @@
     },
     {
         "DisplayName": "Extra Spawn Towns",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Comma-separated towns players may start in as well as the game start's own, e.g. Heft,Shark",
         "Keywords": "spawn,town,start",
@@ -352,7 +352,7 @@
     },
     {
         "DisplayName": "Daily Trader Restock",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "NPC traders restock every game day at midnight",
         "Keywords": "traders,restock,shops",
@@ -369,7 +369,7 @@
     },
     {
         "DisplayName": "Boss Respawn",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Game hours until a dead or imprisoned unique character returns. 0 for never",
         "Keywords": "boss,unique,respawn",
@@ -387,7 +387,7 @@
     },
     {
         "DisplayName": "Nest Respawn",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Game hours until a wiped-out nest returns. 0 for never",
         "Keywords": "nest,respawn",
@@ -405,7 +405,7 @@
     },
     {
         "DisplayName": "Loot Respawn",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Game hours until looted nests, camps and town containers refill. 0 for never",
         "Keywords": "loot,respawn",
@@ -423,7 +423,7 @@
     },
     {
         "DisplayName": "Shop Vendor Respawn",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Game hours until a town shop with a dead or missing vendor gets a new one. 0 for never",
         "Keywords": "vendor,shop,respawn",
@@ -441,7 +441,7 @@
     },
     {
         "DisplayName": "Disable Voice Chat",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Multiplayer Rules:groups:2",
         "Description": "Turns off proximity voice chat",
         "Keywords": "voice,chat",
@@ -458,7 +458,7 @@
     },
     {
         "DisplayName": "Game Start",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Start scenario. A world is generated on the first start, and again whenever data/save holds no saves. Only used when a new world is generated",
         "Keywords": "start,scenario,new,world",
@@ -486,7 +486,7 @@
     },
     {
         "DisplayName": "Hunger Time",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Multiplier from 0.25 to 8. Only used when a new world is generated",
         "Keywords": "difficulty,world,hunger,time",
@@ -504,7 +504,7 @@
     },
     {
         "DisplayName": "Chance of Death",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Multiplier from 0.5 to 4. Only used when a new world is generated",
         "Keywords": "difficulty,world,chance,of,death",
@@ -522,7 +522,7 @@
     },
     {
         "DisplayName": "Global Damage",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Multiplier from 0.5 to 4. Only used when a new world is generated",
         "Keywords": "difficulty,world,global,damage",
@@ -540,7 +540,7 @@
     },
     {
         "DisplayName": "Production Speed",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Multiplier from 0.5 to 2. Only used when a new world is generated",
         "Keywords": "difficulty,world,production,speed",
@@ -558,7 +558,7 @@
     },
     {
         "DisplayName": "Research Speed",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Multiplier from 0.5 to 2. Only used when a new world is generated",
         "Keywords": "difficulty,world,research,speed",
@@ -576,7 +576,7 @@
     },
     {
         "DisplayName": "Building Speed",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Multiplier from 0.5 to 2. Only used when a new world is generated",
         "Keywords": "difficulty,world,building,speed",
@@ -594,7 +594,7 @@
     },
     {
         "DisplayName": "Number of Nests",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Multiplier from 0.5 to 4. Only used when a new world is generated",
         "Keywords": "difficulty,world,number,of,nests",
@@ -612,7 +612,7 @@
     },
     {
         "DisplayName": "Bandits Loot Players",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "New World:public:3",
         "Description": "Bandits take items from defeated characters. Only used when a new world is generated",
         "Keywords": "bandits,loot",
@@ -629,7 +629,7 @@
     },
     {
         "DisplayName": "Kenshi Game Files",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Game Files and Mods:folder_open:4",
         "Description": "The server needs the files of a purchased copy of Kenshi (about 12 GB). Download them with a Steam account that owns the game, or point several instances at one existing folder. Update the server after changing this",
         "Keywords": "steam,download,shared,kenshi",
@@ -646,7 +646,7 @@
     },
     {
         "DisplayName": "Existing Kenshi Folder",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Game Files and Mods:folder_open:4",
         "Description": "Full path of the Kenshi folder (the one holding kenshi_x64.exe) when using an existing folder. It is only read, never written. Container instances need it mounted into the container",
         "Keywords": "path,folder,shared",
@@ -661,7 +661,7 @@
     },
     {
         "DisplayName": "MeitouClient Version",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Game Files and Mods:folder_open:4",
         "Description": "Release to install, e.g. 0.59.2. Leave empty for the latest. Players need the matching version. Update the server after changing this",
         "Keywords": "version,release,pin",
@@ -676,7 +676,7 @@
     },
     {
         "DisplayName": "Enabled Mods",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Game Files and Mods:folder_open:4",
         "Description": "Mods to load, in load order, one per entry and with the .mod extension, e.g. MyMod.mod. Install them by adding Workshop IDs to 'Steam workshop items' under Updates and updating the server, or by uploading to the Kenshi mods folder. Players need the same mods",
         "Keywords": "mods,load,order,workshop",
@@ -691,7 +691,7 @@
     },
     {
         "DisplayName": "Navmesh Prebuild",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Advanced:tune:5",
         "Description": "Zones whose pathfinding data is built in the background after start. 'All' uses about 7.5 GB",
         "Keywords": "navmesh,performance,pathfinding",
@@ -709,7 +709,7 @@
     },
     {
         "DisplayName": "Slow Tick Under Load",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Advanced:tune:5",
         "Description": "Halves the simulation rate while the server is overloaded",
         "Keywords": "slowshift,performance,tick",
@@ -726,7 +726,7 @@
     },
     {
         "DisplayName": "Pin CPU Cores",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Advanced:tune:5",
         "Description": "Reserves a CPU core for the simulation (Linux only). Turn off when several servers share a machine, as they may pick the same core",
         "Keywords": "cpu,affinity,performance",
@@ -743,7 +743,7 @@
     },
     {
         "DisplayName": "Simulation Threads",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Advanced:tune:5",
         "Description": "Fixed number of simulation threads. Leave empty for automatic",
         "Keywords": "threads,cpu,performance",
@@ -760,7 +760,7 @@
     },
     {
         "DisplayName": "Custom Command Line Arguments",
-        "Category": "Kenshi (Meitou):stadia_controller",
+        "Category": "Kenshi Meitou:stadia_controller",
         "Subcategory": "Advanced:tune:5",
         "Description": "Extra server arguments. Don't repeat options set elsewhere in AMP. Further options can also go in data/meitou.server.json",
         "Keywords": "custom,arguments,command,line",
