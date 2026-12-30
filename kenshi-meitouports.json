@@ -1,0 +1,23 @@
+[
+    {
+        "Protocol": "UDP",
+        "Port": 27015,
+        "Ref": "GamePort",
+        "Name": "Game Port",
+        "Description": "Port for game traffic and server browser queries"
+    },
+    {
+        "Protocol": "TCP",
+        "Port": 27115,
+        "Ref": "RCONPort",
+        "Name": "RCON Port",
+        "Description": "Port AMP uses for the console. Local only, don't forward it"
+    },
+    {
+        "Protocol": "TCP",
+        "Port": 8180,
+        "Ref": "WebPort",
+        "Name": "Web Dashboard Port",
+        "Description": "Port for the MeitouClient web dashboard. Only used when an Admin Password is set"
+    }
+]

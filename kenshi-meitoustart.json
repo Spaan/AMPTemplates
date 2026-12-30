@@ -1,0 +1,18 @@
+[
+    {
+        "UpdateStageName": "World Generation",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"R=\\\"{{$FullRootDir}}\\\"; cd \\\"${R}data\\\" || exit 1; [[ -f \\\"${R}library/steamapps/common/Kenshi/data/gamedata.base\\\" ]] || { echo \\\"The Kenshi game files are missing. Run Update first, with a Steam account that owns Kenshi\\\"; exit 1; }; [[ -f mods.cfg ]] || : > mods.cfg; if [[ -n \\\"$(find save -name quick.save -print -quit 2>/dev/null)\\\" ]]; then exit 0; fi; echo \\\"No save found. Generating a new world ({{NewGameStart}})\\\"; export KENSHI_PATH=\\\"${R}library/steamapps/common/Kenshi\\\" MEITOU_DATA_DIR=\\\"${R}data\\\" MEITOU_MODS_CFG=\\\"${R}data/mods.cfg\\\"; ../server/MeitouClient --no-gpu --new-game \\\"{{NewGameStart}}\\\" --world-setting ht={{World_ht}} --world-setting cod={{World_cod}} --world-setting gdm={{World_gdm}} --world-setting ps={{World_ps}} --world-setting rs={{World_rs}} --world-setting bs={{World_bs}} --world-setting nnm={{World_nnm}} --world-setting bl={{World_bl}} --exec \\\"quicksave world\\\" --quit-after 12; [[ -f save/world/quick.save ]] || { echo \\\"World generation failed. See the output above\\\"; exit 1; }; echo \\\"World generated\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "World Generation",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; $r = '{{$FullRootDir}}'; Set-Location -LiteralPath ($r + 'data'); if (-not (Test-Path -LiteralPath ($r + 'library\\steamapps\\common\\Kenshi\\data\\gamedata.base'))) { Write-Output 'The Kenshi game files are missing. Run Update first, with a Steam account that owns Kenshi'; exit 1 }; if (-not (Test-Path 'mods.cfg')) { New-Item 'mods.cfg' -ItemType File | Out-Null }; if ((Test-Path 'save') -and (Get-ChildItem 'save' -Recurse -Filter 'quick.save' | Select-Object -First 1)) { exit 0 }; Write-Output 'No save found. Generating a new world ({{NewGameStart}})'; $env:KENSHI_PATH = $r + 'library\\steamapps\\common\\Kenshi'; $env:MEITOU_DATA_DIR = $r + 'data'; $env:MEITOU_MODS_CFG = $r + 'data\\mods.cfg'; $q = [char]34; Start-Process -FilePath ($r + 'server\\MeitouClient.exe') -NoNewWindow -Wait -ArgumentList ('--no-gpu --new-game ' + $q + '{{NewGameStart}}' + $q + ' --world-setting ht={{World_ht}} --world-setting cod={{World_cod}} --world-setting gdm={{World_gdm}} --world-setting ps={{World_ps}} --world-setting rs={{World_rs}} --world-setting bs={{World_bs}} --world-setting nnm={{World_nnm}} --world-setting bl={{World_bl}} --exec ' + $q + 'quicksave world' + $q + ' --quit-after 12'); if (-not (Test-Path 'save/world/quick.save')) { Write-Output 'World generation failed. See the output above'; exit 1 }; Write-Output 'World generated'\"",
+        "SkipOnFailure": false
+    }
+]

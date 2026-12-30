@@ -1,0 +1,91 @@
+[
+    {
+        "UpdateStageName": "Data Directory Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}data",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steam Library Directory Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}library/steamapps/common",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Workshop Directory Creation",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}library/steamapps/workshop/content/233860",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Kenshi Folder Unlink",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"L=\\\"{{$FullRootDir}}library/steamapps/common/Kenshi\\\"; if [[ -L \\\"$L\\\" ]]; then rm \\\"$L\\\" && echo \\\"Removed the link to the existing Kenshi folder\\\"; fi\"",
+        "UpdateSourceConditionSetting": "KenshiSource",
+        "UpdateSourceConditionValue": "steam",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Kenshi Folder Unlink",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; $l = '{{$FullRootDir}}library\\steamapps\\common\\Kenshi'; $x = Get-Item -LiteralPath $l -Force -ErrorAction SilentlyContinue; if ($x -and $x.LinkType) { [IO.Directory]::Delete($l); Write-Output 'Removed the link to the existing Kenshi folder' }\"",
+        "UpdateSourceConditionSetting": "KenshiSource",
+        "UpdateSourceConditionValue": "steam",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Kenshi Game Files Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "233860",
+        "UpdateSourceArgs": "233860",
+        "UpdateSourceTarget": "{{$FullRootDir}}library/steamapps/common/Kenshi",
+        "ForceDownloadPlatform": "Windows",
+        "UpdateSourceConditionSetting": "KenshiSource",
+        "UpdateSourceConditionValue": "steam",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Kenshi Folder Link",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"L=\\\"{{$FullRootDir}}library/steamapps/common/Kenshi\\\"; T=\\\"{{KenshiPath}}\\\"; T=\\\"${T%/}\\\"; if [[ \\\"$T\\\" != /* || ! -f \\\"$T/data/gamedata.base\\\" ]]; then echo \\\"Existing Kenshi Folder '$T' is not a Kenshi install this instance can read (data/gamedata.base not found). It must be a full path, and container instances need it mounted into the container\\\"; exit 1; fi; if [[ -e \\\"$L\\\" && ! -L \\\"$L\\\" ]]; then echo \\\"This instance already has its own Kenshi download in $L. Delete that folder first to use an existing Kenshi folder\\\"; exit 1; fi; ln -sfn \\\"$T\\\" \\\"$L\\\" && echo \\\"Using Kenshi from $T\\\"\"",
+        "UpdateSourceConditionSetting": "KenshiSource",
+        "UpdateSourceConditionValue": "shared",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Kenshi Folder Link",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; $l = '{{$FullRootDir}}library\\steamapps\\common\\Kenshi'; $t = '{{KenshiPath}}'.Trim().TrimEnd('\\', '/'); if (-not $t -or -not [IO.Path]::IsPathRooted($t) -or -not (Test-Path -LiteralPath \\\"$t\\data\\gamedata.base\\\")) { Write-Output \\\"Existing Kenshi Folder '$t' is not a Kenshi install this instance can read (data\\gamedata.base not found). It must be a full path\\\"; exit 1 }; $x = Get-Item -LiteralPath $l -Force -ErrorAction SilentlyContinue; if ($x -and -not $x.LinkType) { Write-Output \\\"This instance already has its own Kenshi download in $l. Delete that folder first to use an existing Kenshi folder\\\"; exit 1 }; if ($x) { [IO.Directory]::Delete($l) }; New-Item -ItemType Junction -Path $l -Target $t | Out-Null; Write-Output \\\"Using Kenshi from $t\\\"\"",
+        "UpdateSourceConditionSetting": "KenshiSource",
+        "UpdateSourceConditionValue": "shared",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "MeitouClient Download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}\\\" || exit 1; V=\\\"{{MeitouVersion}}\\\"; V=\\\"${V#v}\\\"; I=\\\"$(cat server/.amp-version 2>/dev/null)\\\"; A=https://api.github.com/repos/VlcekM/MeitouClient/releases; if [[ -n \\\"$V\\\" && \\\"$I\\\" == \\\"$V\\\" ]]; then echo \\\"MeitouClient v$V already installed. Skipping\\\"; exit 0; fi; if [[ -z \\\"$V\\\" ]]; then J=\\\"$(wget -qO- \\\"$A?per_page=100\\\" | jq -c '[.[] | select((.prerelease | not) and (.tag_name | test(\\\"^v[0-9.]+$\\\")))][0] // empty')\\\"; else J=\\\"$(wget -qO- \\\"$A/tags/v$V\\\")\\\"; fi; if [[ -z \\\"$J\\\" ]]; then if [[ -z \\\"$V\\\" && -x server/MeitouClient ]]; then echo \\\"Could not reach the GitHub API. Keeping the installed MeitouClient v$I\\\"; exit 0; fi; echo \\\"MeitouClient release ${V:-(latest)} was not found on GitHub, or the GitHub API is unavailable\\\"; exit 1; fi; V=\\\"$(jq -r .tag_name <<< \\\"$J\\\")\\\"; V=\\\"${V#v}\\\"; if [[ \\\"$I\\\" == \\\"$V\\\" ]]; then echo \\\"MeitouClient v$V already installed. Skipping\\\"; exit 0; fi; read -r U D <<< \\\"$(jq -r '.assets[] | select(.name | endswith(\\\"-linux-x64.zip\\\")) | .browser_download_url + \\\" \\\" + (.digest // \\\"\\\")' <<< \\\"$J\\\")\\\"; [[ -n \\\"$U\\\" ]] || { echo \\\"MeitouClient v$V has no Linux build\\\"; exit 1; }; rm -rf server.new meitou.zip; echo \\\"Downloading MeitouClient v$V\\\"; wget -qO meitou.zip \\\"$U\\\" || { echo \\\"Download failed from GitHub\\\"; rm -f meitou.zip; exit 1; }; if [[ -n \\\"$D\\\" ]] && ! echo \\\"${D#sha256:}  meitou.zip\\\" | sha256sum -c --status; then echo \\\"Checksum mismatch. Aborting\\\"; rm -f meitou.zip; exit 1; fi; mkdir server.new && unzip -qo meitou.zip -d server.new && rm -f meitou.zip && [[ -f \\\"server.new/Meitou-$V-linux-x64/MeitouClient\\\" ]] || { echo \\\"Extraction failed\\\"; rm -rf server.new meitou.zip; exit 1; }; rm -rf server && mv \\\"server.new/Meitou-$V-linux-x64\\\" server && rm -rf server.new && chmod +x server/MeitouClient && echo \\\"$V\\\" > server/.amp-version && echo \\\"MeitouClient v$V installed\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "MeitouClient Download",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Set-Location -LiteralPath '{{$FullRootDir}}'; $v = '{{MeitouVersion}}'.Trim() -replace '^v', ''; $i = ''; if (Test-Path 'server/.amp-version') { $i = (Get-Content 'server/.amp-version' -Raw).Trim() }; if ($v -and $i -eq $v) { Write-Output \\\"MeitouClient v$v already installed. Skipping\\\"; exit 0 }; $a = 'https://api.github.com/repos/VlcekM/MeitouClient/releases'; $r = $null; try { if ($v) { $r = Invoke-RestMethod -UseBasicParsing -Uri \\\"$a/tags/v$v\\\" } else { $l = Invoke-RestMethod -UseBasicParsing -Uri ($a + '?per_page=100'); $r = $l | Where-Object { -not $_.prerelease -and $_.tag_name -match '^v[0-9.]+$' } | Select-Object -First 1 } } catch { $r = $null }; if (-not $r) { if (-not $v -and (Test-Path 'server/MeitouClient.exe')) { Write-Output \\\"Could not reach the GitHub API. Keeping the installed MeitouClient v$i\\\"; exit 0 }; Write-Output \\\"MeitouClient release $v was not found on GitHub, or the GitHub API is unavailable\\\"; exit 1 }; $v = $r.tag_name -replace '^v', ''; if ($i -eq $v) { Write-Output \\\"MeitouClient v$v already installed. Skipping\\\"; exit 0 }; $f = $r.assets | Where-Object { $_.name -like '*-win-x64.zip' } | Select-Object -First 1; if (-not $f) { Write-Output \\\"MeitouClient v$v has no Windows build\\\"; exit 1 }; foreach ($p in 'server.new', 'meitou.zip') { if (Test-Path $p) { Remove-Item $p -Recurse -Force } }; Write-Output \\\"Downloading MeitouClient v$v\\\"; try { Invoke-WebRequest -UseBasicParsing -Uri $f.browser_download_url -OutFile 'meitou.zip' } catch { Write-Output 'Download failed from GitHub'; exit 1 }; if ($f.digest -and (Get-FileHash 'meitou.zip' -Algorithm SHA256).Hash -ne ($f.digest -replace '^sha256:', '')) { Remove-Item 'meitou.zip' -Force; Write-Output 'Checksum mismatch. Aborting'; exit 1 }; Expand-Archive -LiteralPath 'meitou.zip' -DestinationPath 'server.new' -Force; Remove-Item 'meitou.zip' -Force; if (-not (Test-Path \\\"server.new/Meitou-$v-win-x64/MeitouClient.exe\\\")) { Write-Output 'Extraction failed'; exit 1 }; if (Test-Path 'server') { Remove-Item 'server' -Recurse -Force }; Move-Item \\\"server.new/Meitou-$v-win-x64\\\" 'server'; Remove-Item 'server.new' -Recurse -Force; Set-Content -Path 'server/.amp-version' -Value $v; Write-Output \\\"MeitouClient v$v installed\\\"\"",
+        "SkipOnFailure": false
+    }
+]
